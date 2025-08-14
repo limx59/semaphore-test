@@ -1,0 +1,11 @@
+---
+- name: Ping Google from target server
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Ping google.com
+      ansible.builtin.shell: ping -c 4 google.com
+      register: result
+
+    - debug:
+        var: result.stdout
